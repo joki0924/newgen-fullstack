@@ -1,0 +1,25 @@
+services:
+  mongodb:
+    image: mongo:8.0
+    command: ["mongod", "--quiet", "--bind_ip_all"]
+    ports: ["27017:27017"]
+    volumes: ["newgen_mongo:/data/db"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:8.2-alpine
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1"]
+    ports: ["6379:6379"]
+    volumes: ["newgen_redis:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  newgen_mongo:
+  newgen_redis:
+

@@ -1,0 +1,26 @@
+{
+  "name": "newgen-fullstack",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "newgen-server",
+    "newgen-user-site"
+  ],
+  "scripts": {
+    "services:up": "docker compose up -d --wait mongodb redis",
+    "services:down": "docker compose down",
+    "dev": "concurrently -n server,site -c cyan,yellow \"npm run dev -w newgen-server\" \"npm run dev -w newgen-user-site\"",
+    "build": "npm run build -w newgen-server && npm run build -w newgen-user-site",
+    "test": "npm run test -w newgen-server && npm run test -w newgen-user-site",
+    "typecheck": "npm run typecheck -w newgen-server && npm run typecheck -w newgen-user-site"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}
